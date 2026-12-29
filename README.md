@@ -92,4 +92,8 @@ copied as `pc_setup_bar_preview_*`.
 - **Carried settings**: `/data/misc/pc-setup/carry.conf`, written by the installer (`key=value`: `time_zone`,
   `locales`, `keyboard_layouts`, `night_mode`, `time_24h`, `source=live`), is applied when the setup starts, shown as
   "Kept from your live session" on the matching pages and deleted. Bad lines are ignored.
-- Build: `app/Android.bp` has the Compose libraries (as PcInstaller); the Gradle file is not updated for Compose.
+- **Scrolling**: the page bodies, the hero panel and the lists (keyboard layouts, languages, time zones, networks)
+  use `desktopVerticalScroll` and `desktopScroll` of `PcUiCompose` (`vendor/pc/ui/compose`): a mouse or touchpad
+  drag scrolls them like a finger, and a thin scrollbar shows while they scroll or the pointer is over them.
+- Build: `app/Android.bp` has the Compose libraries (as PcInstaller) and `PcUiCompose`; the Gradle file is not
+  updated for Compose.

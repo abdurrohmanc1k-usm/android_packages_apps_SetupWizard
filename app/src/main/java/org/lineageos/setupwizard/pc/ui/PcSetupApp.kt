@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccessibilityNew
 import androidx.compose.material.icons.outlined.Apps
@@ -75,6 +74,7 @@ import androidx.compose.ui.unit.dp
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.pc.PcPage
 import org.lineageos.setupwizard.pc.PcSetupViewModel
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 
 /** What a page shows on its left: its icon, title and the line under it. */
 private data class Hero(val icon: ImageVector, val title: Int, val subtitle: Int)
@@ -186,7 +186,7 @@ private fun HeroPanel(
             .padding(12.dp)
             .clip(CARD_SHAPE)
             .background(colors.primaryContainer)
-            .verticalScroll(rememberScrollState())
+            .desktopVerticalScroll(rememberScrollState())
             .padding(if (isCompact) 20.dp else 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {

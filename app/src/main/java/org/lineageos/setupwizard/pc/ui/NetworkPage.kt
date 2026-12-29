@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -51,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import org.lineageos.pcui.scroll.desktopScroll
 import org.lineageos.setupwizard.R
 import org.lineageos.setupwizard.pc.backend.WifiBackend
 import org.lineageos.setupwizard.pc.backend.WifiRow
@@ -99,7 +101,8 @@ fun NetworkPage() {
         if (hasFailed) {
             Text(stringResource(R.string.pc_network_failed), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         }
-        LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val listState = rememberLazyListState()
+        LazyColumn(Modifier.weight(1f).desktopScroll(listState), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(networks, key = { it.ssid }) { row ->
                 NetworkRow(
                     row = row,
