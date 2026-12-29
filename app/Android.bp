@@ -36,6 +36,8 @@ android_app {
         "androidx.compose.material_material-icons-core",
         "androidx.compose.material_material-icons-extended",
         "kotlinx_coroutines_android",
+        // Mouse drag scrolling and scrollbars for the Compose pages (vendor/pc/ui/compose).
+        "PcUiCompose",
         "androidx.leanback_leanback",
         "SettingsLib",
         "setupcompat",
