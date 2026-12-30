@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
@@ -30,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.unit.dp
+import org.lineageos.pcui.scroll.desktopScroll
+import org.lineageos.pcui.scroll.desktopVerticalScroll
 
 /** What a searchable list needs to show a row: how to name it, and what to do with the one chosen. */
 class RowSpec<T>(
@@ -43,7 +44,7 @@ class RowSpec<T>(
 @Composable
 fun PageColumn(content: @Composable () -> Unit) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        Modifier.fillMaxSize().desktopVerticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         content()
@@ -83,7 +84,7 @@ fun <T> SearchList(
         if (shown.isEmpty()) {
             Text(emptyText, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        LazyColumn(Modifier.weight(1f), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.weight(1f).desktopScroll(listState), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(shown, key = spec.key) { item ->
                 ChoiceRow(
                     title = spec.title(item),
